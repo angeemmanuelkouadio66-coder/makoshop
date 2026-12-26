@@ -1,0 +1,175 @@
+/* ===== Réglages : modifie les couleurs et le verre ici ===== */
+:root{
+  --noir:#0A0A0A; --noir2:#141414; --orange:#FF6B00; --orange2:#FF8500;
+  --blanc:#FFFFFF; --gris:#B5B5B5;
+  --verre:rgba(255,255,255,.08);   /* transparence du verre */
+  --flou:blur(20px) saturate(180%); /* intensité forte */
+  --bord:1px solid rgba(255,255,255,.18);
+  --reflet:inset 0 1px 0 rgba(255,255,255,.22), 0 12px 32px rgba(0,0,0,.35);
+  --rayon:22px;
+}
+
+/* ===== Base ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,Roboto,sans-serif;line-height:1.55;
+  color:var(--blanc);min-height:100vh;
+  background:
+    radial-gradient(circle at 10% 15%,rgba(255,107,0,.35),transparent 30rem),
+    radial-gradient(circle at 90% 50%,rgba(255,133,0,.22),transparent 28rem),
+    radial-gradient(circle at 25% 90%,rgba(255,107,0,.2),transparent 26rem),
+    var(--noir);
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,8vw,4.2rem)}
+h2{font-size:clamp(1.5rem,5vw,2.3rem)}
+p{margin:.4rem 0}
+input,select,textarea,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange2);outline-offset:3px}
+[hidden]{display:none!important}
+.conteneur{width:min(1180px,100% - 28px);margin-inline:auto}
+.section{padding-block:42px}
+.titre-section{margin-bottom:22px}
+.titre-section p,.message-etat,.nombre-produits,.frais-livraison,form>p{color:var(--gris)}
+.message-etat{grid-column:1/-1}
+.masque-visuel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lien-evitement{position:absolute;left:-999px}
+.lien-evitement:focus{left:10px;top:10px;z-index:50;background:var(--orange);color:var(--noir);padding:8px}
+
+/* ===== Effet verre commun ===== */
+.entete,.categorie div,.carte-produit,.avantage,.etapes li,.outils,.panneau,.etat-vide,.fiche-infos,.hero-contenu,.pied,.notification,.retour-haut,.bouton-contour{
+  background:var(--verre);
+  -webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);
+  border:var(--bord);box-shadow:var(--reflet);
+}
+
+/* ===== En-tête ===== */
+.barre-info{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;padding:4px 10px;font-size:.78rem;background:var(--orange);color:var(--noir);font-weight:600}
+.entete{position:sticky;top:8px;z-index:20;width:calc(100% - 16px);margin:8px auto;border-radius:40px}
+.entete-contenu{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+.logo{font-size:1.25rem;font-weight:900}
+.logo span{color:var(--orange)}
+.actions-entete{display:flex;gap:2px}
+.bouton-icone{position:relative;width:42px;height:42px;display:grid;place-content:center;gap:4px;background:none;border:0;cursor:pointer}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.compteur-panier{position:absolute;top:2px;right:0;min-width:17px;border-radius:9px;background:var(--orange);color:var(--noir);font-size:.68rem;font-weight:800;text-align:center}
+.menu-toggle span{width:20px;height:2px;background:var(--blanc)}
+.nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:10px;border-radius:var(--rayon);border:var(--bord);background:rgba(20,20,20,.96)}
+.nav.ouvert{display:grid}
+.nav a{padding:12px 16px;border-radius:14px}
+.nav a[aria-current],.nav a:hover{background:var(--verre);color:var(--orange2)}
+
+/* ===== Boutons ===== */
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:30px;border:0;font-weight:700;text-align:center;cursor:pointer;transition:transform .2s}
+.bouton:hover{transform:translateY(-2px)}
+.bouton-principal{background:linear-gradient(135deg,var(--orange2),var(--orange));color:var(--noir);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(255,107,0,.35)}
+.bouton-contour{border:var(--bord)}
+.bouton-sombre{background:var(--noir);color:var(--blanc)}
+.bouton-centre{display:flex;width:fit-content;margin:24px auto 0}
+.groupe-boutons{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+/* ===== Accueil ===== */
+.hero{position:relative;min-height:540px;display:flex;align-items:flex-end;margin:0 8px;border-radius:30px;overflow:hidden;background:linear-gradient(140deg,var(--noir2),#4a2000)}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-contenu{position:relative;margin-bottom:14px;padding:22px;border-radius:var(--rayon);background:rgba(10,10,10,.45)}
+.reveal{animation:apparition .7s ease both}
+@keyframes apparition{from{opacity:0;transform:translateY(16px)}}
+
+.grille-categories{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.categorie{position:relative;aspect-ratio:4/5;border-radius:var(--rayon);overflow:hidden;background:var(--noir2)}
+.categorie img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.categorie:hover img{transform:scale(1.06)}
+.categorie div{position:absolute;inset:auto 8px 8px;padding:10px 12px;border-radius:16px;background:rgba(10,10,10,.45)}
+.categorie span{color:var(--orange2);font-size:.85rem}
+
+.grille-avantages,.etapes{display:grid;gap:12px}
+.avantage,.etapes li{padding:20px;border-radius:var(--rayon)}
+.avantage svg{width:32px;height:32px;color:var(--orange);margin-bottom:10px}
+.etapes{counter-reset:etape}
+.etapes li{counter-increment:etape}
+.etapes li::before{content:counter(etape);display:grid;place-content:center;width:38px;height:38px;margin-bottom:10px;border-radius:50%;background:var(--orange);color:var(--noir);font-weight:900}
+
+.promo{display:grid;overflow:hidden;border-radius:var(--rayon);background:linear-gradient(135deg,var(--orange),#8a3500)}
+.promo-texte{padding:28px}
+.promo-texte .bouton{margin-top:14px}
+.promo img{width:100%;height:220px;object-fit:cover}
+
+/* ===== Produits (cartes créées par JavaScript) ===== */
+.grille-produits{display:grid;grid-template-columns:1fr;gap:12px}
+.carte-produit{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:var(--rayon)}
+.carte-produit img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.carte-produit h3{font-size:.95rem}
+.badge{position:absolute;top:18px;left:18px;padding:3px 10px;border-radius:20px;background:var(--orange);color:var(--noir);font-size:.75rem;font-weight:800}
+.prix strong,.total strong{color:var(--orange2);font-size:1.15rem}
+.prix del{margin-left:8px;color:var(--gris);font-size:.85rem}
+.carte-actions{display:grid;gap:6px;margin-top:auto}
+.carte-actions .bouton{min-height:44px;padding:8px 10px;font-size:.85rem}
+
+/* ===== Boutique et formulaires ===== */
+.outils{display:grid;gap:14px;padding:16px;border-radius:var(--rayon);margin-bottom:12px}
+.champ{display:grid;gap:5px;margin-bottom:10px;font-size:.9rem}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:var(--bord);background:rgba(10,10,10,.55)}
+option{background:var(--noir2)}
+.filtres{display:flex;flex-wrap:wrap;gap:8px}
+.filtre{min-height:42px;padding:6px 16px;border-radius:30px;border:var(--bord);background:var(--verre);cursor:pointer}
+.filtre.actif{background:var(--orange);color:var(--noir);font-weight:700}
+.etat-vide{padding:32px 20px;border-radius:var(--rayon);text-align:center}
+.etat-vide .bouton{margin-top:14px}
+
+/* ===== Fiche produit ===== */
+.lien-retour{display:inline-block;padding:8px 0;margin-bottom:12px;color:var(--orange2)}
+.fiche-produit{display:grid;gap:16px}
+.galerie-principale{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--rayon)}
+.miniatures{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+.miniatures button{flex:0 0 68px;height:68px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:none;cursor:pointer}
+.miniatures button.actif{border-color:var(--orange)}
+.miniatures img{width:100%;height:100%;object-fit:cover}
+.fiche-infos{padding:20px;border-radius:var(--rayon)}
+.fiche-categorie{color:var(--gris)}
+.quantite{display:flex;align-items:center;gap:8px;margin-top:10px}
+.quantite button{width:44px;height:44px;border-radius:50%;border:var(--bord);background:var(--verre);cursor:pointer}
+.quantite input{width:70px;text-align:center}
+
+/* ===== Panier ===== */
+.panier-mise-en-page{display:grid;gap:16px}
+.panneau{padding:18px;border-radius:var(--rayon);scroll-margin-top:90px}
+.panneau h2{margin-bottom:14px}
+.article-panier{display:grid;grid-template-columns:72px 1fr;gap:12px;padding-block:14px;border-bottom:var(--bord)}
+.article-panier img{width:72px;height:72px;object-fit:cover;border-radius:12px}
+.supprimer{background:none;border:0;padding:10px 0;color:var(--orange2);text-decoration:underline;cursor:pointer}
+.total{margin-top:16px}
+form .bouton{width:100%}
+.erreur-formulaire{margin-bottom:10px;color:#ff9b9b}
+
+/* ===== Pied, notification, retour en haut ===== */
+.pied{margin-top:30px;padding-block:32px 90px;border-radius:30px 30px 0 0}
+.pied-grille{display:grid;gap:24px}
+.pied p,.pied li{color:var(--gris);padding-block:3px}
+.copyright{text-align:center;margin-top:22px;font-size:.85rem}
+.retour-haut{position:fixed;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;cursor:pointer;opacity:0;pointer-events:none;z-index:25}
+.retour-haut.visible{opacity:1;pointer-events:auto}
+.notification{position:fixed;left:14px;right:70px;bottom:14px;padding:12px 18px;border-radius:18px;background:rgba(20,20,20,.85);transform:translateY(200%);visibility:hidden;transition:.3s;z-index:30}
+.notification.visible{transform:none;visibility:visible}
+
+/* ===== Écrans plus larges ===== */
+@media (min-width:360px){.grille-produits{grid-template-columns:1fr 1fr}}
+@media (min-width:700px){
+  .grille-categories,.grille-produits{grid-template-columns:repeat(4,1fr)}
+  .grille-avantages{grid-template-columns:1fr 1fr}
+  .etapes,.pied-grille{grid-template-columns:repeat(3,1fr)}
+  .promo,.fiche-produit{grid-template-columns:1fr 1fr}
+  .promo img{height:100%}
+  .hero-contenu{max-width:620px;margin:0 0 24px 24px}
+}
+@media (min-width:900px){
+  .menu-toggle{display:none}
+  .nav{display:flex;position:static;padding:0;border:0;background:none}
+  .panier-mise-en-page{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
