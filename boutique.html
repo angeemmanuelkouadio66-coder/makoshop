@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boutique | MAKOSHOP</title>
-  <meta name="description" content="Parcourez le catalogue MAKOSHOP : recherche, filtres et tri par prix.">
+  <meta name="description" content="Herbes, épices et assaisonnements MAKOSHOP.">
   <meta name="theme-color" content="#0A0A0A">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -20,14 +20,12 @@
   <header class="entete">
     <div class="conteneur entete-contenu">
       <a class="logo" href="index.html" aria-label="MAKOSHOP, accueil">MAKO<span>SHOP</span></a>
-
       <nav class="nav" id="nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
         <a href="boutique.html" aria-current="page">Boutique</a>
         <a href="index.html#categories">Catégories</a>
         <a href="#contact">Contact</a>
       </nav>
-
       <div class="actions-entete">
         <a class="bouton-icone" href="boutique.html?recherche=1" aria-label="Rechercher un produit">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -45,23 +43,16 @@
   </header>
 
   <main id="contenu" class="section conteneur">
-    <div class="titre-section">
-      <h1>La boutique</h1>
-      <p>Catalogue de démonstration : articles et prix fictifs.</p>
-    </div>
+    <div class="titre-section"><h1>La boutique</h1></div>
 
-    <!-- Recherche, filtres et tri (gérés par js/boutique.js) -->
     <section class="outils" aria-label="Recherche et filtres">
       <label class="champ" for="recherche">
         <span>Rechercher un produit</span>
         <input type="search" id="recherche" placeholder="Nom du produit" autocomplete="off">
       </label>
-
       <div class="filtres" id="filtres" role="group" aria-label="Catégories">
         <button type="button" class="filtre actif" data-categorie="Toutes" aria-pressed="true">Toutes</button>
-        <!-- Les autres catégories sont créées à partir de js/produits.js -->
       </div>
-
       <label class="champ" for="tri">
         <span>Trier par</span>
         <select id="tri">
@@ -71,21 +62,17 @@
           <option value="alphabetique">Ordre alphabétique</option>
         </select>
       </label>
-
       <button type="button" class="bouton bouton-contour" id="reinitialiser">Réinitialiser les filtres</button>
     </section>
 
     <p class="nombre-produits" id="nombre-produits" role="status"></p>
-
     <div class="grille-produits" id="grille-catalogue">
       <p class="message-etat">Chargement des produits…</p>
     </div>
-
     <div class="etat-vide" id="aucun-resultat" hidden>
       <h2>Aucun produit trouvé</h2>
       <p>Essayez un autre mot ou réinitialisez les filtres.</p>
     </div>
-
     <noscript><p class="message-etat">Activez JavaScript pour voir les produits.</p></noscript>
   </main>
 
@@ -93,7 +80,7 @@
     <div class="conteneur pied-grille">
       <div>
         <a class="logo" href="index.html">MAKO<span>SHOP</span></a>
-        <p>Votre boutique en ligne ivoirienne. Le shopping autrement.</p>
+        <p>Le shopping autrement.</p>
       </div>
       <div>
         <h3>Liens rapides</h3>
