@@ -3,16 +3,14 @@ const MAKO = (() => {
   const CLE = "makoshop_panier";
   let memoire = {};
 
-  // Image de secours intégrée (évite les images cassées)
   const SECOURS = "data:image/svg+xml," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#141414"/><text x="200" y="208" fill="#FF6B00" font-family="sans-serif" font-size="32" text-anchor="middle">MAKOSHOP</text></svg>'
   );
 
-  const formatPrix = n => `${n.toLocaleString("fr-FR")} ${CONFIG.devise}`;
+  const formatPrix = n => n ? `${n.toLocaleString("fr-FR")} ${CONFIG.devise}` : "Prix à confirmer";
   const echapper = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const trouver = id => PRODUITS.find(p => p.id === Number(id));
 
-  // Panier : objet { idProduit: quantité }
   function lirePanier() {
     let brut = memoire;
     try { brut = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) {}
@@ -53,7 +51,6 @@ const MAKO = (() => {
     minuteur = setTimeout(() => boite.classList.remove("visible"), 3000);
   }
 
-  // Ouvre WhatsApp avec un message ; renvoie false si aucun numéro
   function envoyerWhatsApp(message) {
     const numero = CONFIG.whatsapp.replace(/\D/g, "");
     if (!numero) {
@@ -83,8 +80,6 @@ const MAKO = (() => {
   return { SECOURS, formatPrix, echapper, trouver, lirePanier, ecrirePanier, ajouter, majCompteur, notifier, envoyerWhatsApp, carte };
 })();
 
-// ===== Initialisation =====
-
 // Images manquantes
 const secourir = img => { if (img.src !== MAKO.SECOURS) img.src = MAKO.SECOURS; };
 document.addEventListener("error", e => { if (e.target.tagName === "IMG") secourir(e.target); }, true);
@@ -102,7 +97,7 @@ boutonMenu.addEventListener("click", () => basculerMenu(!nav.classList.contains(
 nav.addEventListener("click", e => { if (e.target.closest("a")) basculerMenu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") basculerMenu(false); });
 
-// Boutons « Ajouter au panier » et liens WhatsApp
+// Ajout au panier et liens WhatsApp
 document.addEventListener("click", e => {
   const bouton = e.target.closest("[data-ajouter]");
   if (bouton) MAKO.ajouter(bouton.dataset.ajouter);
@@ -132,7 +127,6 @@ if (CONFIG.reseaux.length) {
 const populaires = document.getElementById("produits-populaires");
 if (populaires) populaires.innerHTML = PRODUITS.slice(0, 8).map(MAKO.carte).join("");
 
-// Compteur, y compris au retour arrière ou depuis un autre onglet
 MAKO.majCompteur();
 window.addEventListener("pageshow", MAKO.majCompteur);
 window.addEventListener("storage", MAKO.majCompteur);
