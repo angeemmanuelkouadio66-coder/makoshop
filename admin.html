@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin | MAKOSHOP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="section conteneur">
+    <h1>Admin MAKOSHOP</h1>
+    <p id="message" role="status"></p>
+
+    <form class="panneau" id="connexion">
+      <label class="champ">E-mail <input type="email" id="email" autocomplete="username" required></label>
+      <label class="champ">Mot de passe <input type="password" id="mdp" autocomplete="current-password" required></label>
+      <button class="bouton bouton-principal">Se connecter</button>
+    </form>
+
+    <div id="espace" hidden>
+      <form class="panneau" id="form-produit">
+        <h2 id="titre-form">Ajouter un produit</h2>
+        <label class="champ">Nom <input id="nom" maxlength="120" required></label>
+        <label class="champ">Prix en FCFA (0 = à confirmer) <input type="number" id="prix" min="0" step="1" value="0" required></label>
+        <label class="champ">Catégorie
+          <select id="categorie">
+            <option>Herbes</option><option>Épices</option><option>Assaisonnements</option>
+          </select>
+        </label>
+        <label class="champ">Description <textarea id="description" rows="3"></textarea></label>
+        <label class="champ">Photo <input type="file" id="photo" accept="image/*"></label>
+        <label><input type="checkbox" id="disponible" checked style="width:auto;min-height:0"> Disponible</label>
+        <div class="groupe-boutons">
+          <button class="bouton bouton-principal" id="enregistrer">Enregistrer</button>
+          <button type="button" class="bouton bouton-contour" id="annuler">Annuler</button>
+        </div>
+      </form>
+
+      <section class="panneau section">
+        <h2>Mes produits</h2>
+        <ul id="liste"></ul>
+      </section>
+      <button type="button" class="bouton bouton-contour" id="deconnexion">Se déconnecter</button>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
