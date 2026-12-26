@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique | MAKOSHOP</title>
+  <meta name="description" content="Parcourez le catalogue MAKOSHOP : recherche, filtres et tri par prix.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="boutique">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="barre-info">
+    <p>Livraison disponible selon votre zone</p>
+    <p>Commandez facilement sur WhatsApp</p>
+  </div>
+
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a class="logo" href="index.html" aria-label="MAKOSHOP, accueil">MAKO<span>SHOP</span></a>
+
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="boutique.html" aria-current="page">Boutique</a>
+        <a href="index.html#categories">Catégories</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="actions-entete">
+        <a class="bouton-icone" href="boutique.html?recherche=1" aria-label="Rechercher un produit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </a>
+        <a class="bouton-icone" href="panier.html" aria-label="Voir le panier">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <span class="compteur-panier">0</span>
+        </a>
+        <button class="bouton-icone menu-toggle" id="menu-toggle" type="button"
+                aria-label="Ouvrir le menu" aria-controls="nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="section conteneur">
+    <div class="titre-section">
+      <h1>La boutique</h1>
+      <p>Catalogue de démonstration : articles et prix fictifs.</p>
+    </div>
+
+    <!-- Recherche, filtres et tri (gérés par js/boutique.js) -->
+    <section class="outils" aria-label="Recherche et filtres">
+      <label class="champ" for="recherche">
+        <span>Rechercher un produit</span>
+        <input type="search" id="recherche" placeholder="Nom du produit" autocomplete="off">
+      </label>
+
+      <div class="filtres" id="filtres" role="group" aria-label="Catégories">
+        <button type="button" class="filtre actif" data-categorie="Toutes" aria-pressed="true">Toutes</button>
+        <!-- Les autres catégories sont créées à partir de js/produits.js -->
+      </div>
+
+      <label class="champ" for="tri">
+        <span>Trier par</span>
+        <select id="tri">
+          <option value="defaut">Sélection par défaut</option>
+          <option value="prix-croissant">Prix croissant</option>
+          <option value="prix-decroissant">Prix décroissant</option>
+          <option value="alphabetique">Ordre alphabétique</option>
+        </select>
+      </label>
+
+      <button type="button" class="bouton bouton-contour" id="reinitialiser">Réinitialiser les filtres</button>
+    </section>
+
+    <p class="nombre-produits" id="nombre-produits" role="status"></p>
+
+    <div class="grille-produits" id="grille-catalogue">
+      <p class="message-etat">Chargement des produits…</p>
+    </div>
+
+    <div class="etat-vide" id="aucun-resultat" hidden>
+      <h2>Aucun produit trouvé</h2>
+      <p>Essayez un autre mot ou réinitialisez les filtres.</p>
+    </div>
+
+    <noscript><p class="message-etat">Activez JavaScript pour voir les produits.</p></noscript>
+  </main>
+
+  <footer class="pied" id="contact">
+    <div class="conteneur pied-grille">
+      <div>
+        <a class="logo" href="index.html">MAKO<span>SHOP</span></a>
+        <p>Votre boutique en ligne ivoirienne. Le shopping autrement.</p>
+      </div>
+      <div>
+        <h3>Liens rapides</h3>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="panier.html">Panier</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact et livraison</h3>
+        <p><a class="js-whatsapp" href="#contact">Écrire sur WhatsApp</a></p>
+        <p id="zones-livraison">Zones de livraison à confirmer</p>
+        <p id="reseaux">Réseaux sociaux à compléter</p>
+      </div>
+    </div>
+    <p class="copyright">© <span id="annee"></span> MAKOSHOP. Site de démonstration.</p>
+  </footer>
+
+  <button class="retour-haut" id="retour-haut" type="button" aria-label="Retour en haut">↑</button>
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/boutique.js"></script>
+</body>
+</html>
