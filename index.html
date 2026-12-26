@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boutique | MAKOSHOP</title>
-  <meta name="description" content="Parcourez le catalogue MAKOSHOP : recherche, filtres et tri par prix.">
+  <title>MAKOSHOP | Le shopping autrement</title>
+  <meta name="description" content="Herbes, épices et assaisonnements MAKOSHOP. Commandez sur WhatsApp.">
   <meta name="theme-color" content="#0A0A0A">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-page="boutique">
+<body data-page="accueil">
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
   <div class="barre-info">
@@ -20,14 +20,12 @@
   <header class="entete">
     <div class="conteneur entete-contenu">
       <a class="logo" href="index.html" aria-label="MAKOSHOP, accueil">MAKO<span>SHOP</span></a>
-
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a href="boutique.html" aria-current="page">Boutique</a>
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="boutique.html">Boutique</a>
         <a href="index.html#categories">Catégories</a>
         <a href="#contact">Contact</a>
       </nav>
-
       <div class="actions-entete">
         <a class="bouton-icone" href="boutique.html?recherche=1" aria-label="Rechercher un produit">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -44,56 +42,82 @@
     </div>
   </header>
 
-  <main id="contenu" class="section conteneur">
-    <div class="titre-section">
-      <h1>La boutique</h1>
-      <p>Catalogue de démonstration : articles et prix fictifs.</p>
-    </div>
-
-    <!-- Recherche, filtres et tri (gérés par js/boutique.js) -->
-    <section class="outils" aria-label="Recherche et filtres">
-      <label class="champ" for="recherche">
-        <span>Rechercher un produit</span>
-        <input type="search" id="recherche" placeholder="Nom du produit" autocomplete="off">
-      </label>
-
-      <div class="filtres" id="filtres" role="group" aria-label="Catégories">
-        <button type="button" class="filtre actif" data-categorie="Toutes" aria-pressed="true">Toutes</button>
-        <!-- Les autres catégories sont créées à partir de js/produits.js -->
+  <main id="contenu">
+    <section class="hero">
+      <img class="hero-image" src="images/hero.jpg" alt="Épices et assaisonnements MAKOSHOP" width="1600" height="1000">
+      <div class="conteneur hero-contenu reveal">
+        <h1>Le shopping autrement.</h1>
+        <p>Herbes, épices et assaisonnements : commandez en quelques clics et faites-vous livrer selon votre zone.</p>
+        <div class="groupe-boutons">
+          <a class="bouton bouton-principal" href="boutique.html">Découvrir la boutique</a>
+          <a class="bouton bouton-contour js-whatsapp" href="#contact">Commander sur WhatsApp</a>
+        </div>
       </div>
-
-      <label class="champ" for="tri">
-        <span>Trier par</span>
-        <select id="tri">
-          <option value="defaut">Sélection par défaut</option>
-          <option value="prix-croissant">Prix croissant</option>
-          <option value="prix-decroissant">Prix décroissant</option>
-          <option value="alphabetique">Ordre alphabétique</option>
-        </select>
-      </label>
-
-      <button type="button" class="bouton bouton-contour" id="reinitialiser">Réinitialiser les filtres</button>
     </section>
 
-    <p class="nombre-produits" id="nombre-produits" role="status"></p>
+    <section class="section conteneur" id="categories">
+      <div class="titre-section"><h2>Nos catégories</h2></div>
+      <div class="grille-categories">
+        <a class="categorie" href="boutique.html?categorie=Herbes">
+          <img src="images/produit-1.jpg" alt="Herbes" loading="lazy">
+          <div><h3>Herbes</h3><span>Découvrir</span></div>
+        </a>
+        <a class="categorie" href="boutique.html?categorie=%C3%89pices">
+          <img src="images/produit-2.jpg" alt="Épices" loading="lazy">
+          <div><h3>Épices</h3><span>Découvrir</span></div>
+        </a>
+        <a class="categorie" href="boutique.html?categorie=Assaisonnements">
+          <img src="images/produit-3.jpg" alt="Assaisonnements" loading="lazy">
+          <div><h3>Assaisonnements</h3><span>Découvrir</span></div>
+        </a>
+      </div>
+    </section>
 
-    <div class="grille-produits" id="grille-catalogue">
-      <p class="message-etat">Chargement des produits…</p>
-    </div>
+    <section class="section conteneur">
+      <div class="titre-section"><h2>Produits populaires</h2></div>
+      <div class="grille-produits" id="produits-populaires" aria-live="polite">
+        <p class="message-etat">Chargement des produits…</p>
+      </div>
+      <noscript><p class="message-etat">Activez JavaScript pour voir les produits.</p></noscript>
+      <a class="bouton bouton-contour bouton-centre" href="boutique.html">Voir tout le catalogue</a>
+    </section>
 
-    <div class="etat-vide" id="aucun-resultat" hidden>
-      <h2>Aucun produit trouvé</h2>
-      <p>Essayez un autre mot ou réinitialisez les filtres.</p>
-    </div>
+    <section class="section conteneur">
+      <h2 class="masque-visuel">Nos avantages</h2>
+      <div class="grille-avantages">
+        <article class="avantage"><h3>Commande rapide</h3><p>Quelques touches suffisent pour préparer votre commande.</p></article>
+        <article class="avantage"><h3>Livraison selon votre zone</h3><p>Les frais sont confirmés avec vous avant l'envoi.</p></article>
+        <article class="avantage"><h3>Contact direct sur WhatsApp</h3><p>Posez vos questions directement au vendeur.</p></article>
+        <article class="avantage"><h3>Achat simple et pratique</h3><p>Aucun compte à créer pour commander.</p></article>
+      </div>
+    </section>
 
-    <noscript><p class="message-etat">Activez JavaScript pour voir les produits.</p></noscript>
+    <section class="conteneur">
+      <div class="promo">
+        <div class="promo-texte">
+          <h2>Relevez tous vos plats</h2>
+          <p>Des saveurs pour vos grillades, sauces et marinades.</p>
+          <a class="bouton bouton-sombre" href="boutique.html">Acheter maintenant</a>
+        </div>
+        <img src="images/produit-3.jpg" alt="Assaisonnement Montreal Steak" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section conteneur">
+      <div class="titre-section"><h2>Comment commander</h2></div>
+      <ol class="etapes">
+        <li><h3>Choisissez vos produits.</h3><p>Parcourez le catalogue.</p></li>
+        <li><h3>Ajoutez-les au panier.</h3><p>Ajustez les quantités.</p></li>
+        <li><h3>Finalisez votre commande sur WhatsApp.</h3><p>Relisez le message puis envoyez-le.</p></li>
+      </ol>
+    </section>
   </main>
 
   <footer class="pied" id="contact">
     <div class="conteneur pied-grille">
       <div>
         <a class="logo" href="index.html">MAKO<span>SHOP</span></a>
-        <p>Votre boutique en ligne ivoirienne. Le shopping autrement.</p>
+        <p>Le shopping autrement.</p>
       </div>
       <div>
         <h3>Liens rapides</h3>
@@ -119,6 +143,5 @@
   <script src="js/config.js"></script>
   <script src="js/produits.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/boutique.js"></script>
 </body>
 </html>
