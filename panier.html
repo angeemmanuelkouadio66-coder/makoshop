@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier | MAKOSHOP</title>
+  <meta name="description" content="Votre panier MAKOSHOP et finalisation de la commande sur WhatsApp.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="panier">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="barre-info">
+    <p>Livraison disponible selon votre zone</p>
+    <p>Commandez facilement sur WhatsApp</p>
+  </div>
+
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a class="logo" href="index.html" aria-label="MAKOSHOP, accueil">MAKO<span>SHOP</span></a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="boutique.html">Boutique</a>
+        <a href="index.html#categories">Catégories</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions-entete">
+        <a class="bouton-icone" href="boutique.html?recherche=1" aria-label="Rechercher un produit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </a>
+        <a class="bouton-icone" href="panier.html" aria-label="Voir le panier" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <span class="compteur-panier">0</span>
+        </a>
+        <button class="bouton-icone menu-toggle" id="menu-toggle" type="button"
+                aria-label="Ouvrir le menu" aria-controls="nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="section conteneur">
+    <div class="titre-section"><h1>Votre panier</h1></div>
+
+    <div class="etat-vide" id="panier-vide" hidden>
+      <h2>Votre panier est vide</h2>
+      <p>Ajoutez des produits pour préparer votre commande.</p>
+      <a class="bouton bouton-principal" href="boutique.html">Continuer mes achats</a>
+    </div>
+
+    <div class="panier-mise-en-page" id="panier-contenu" hidden>
+      <section class="panneau" aria-label="Articles du panier">
+        <ul class="liste-panier" id="liste-panier"></ul>
+        <p class="total">Total produits : <strong id="total-panier">0 FCFA</strong></p>
+        <p class="frais-livraison" id="frais-livraison">Frais de livraison à confirmer selon la zone.</p>
+        <div class="groupe-boutons">
+          <a class="bouton bouton-contour" href="boutique.html">Continuer mes achats</a>
+          <a class="bouton bouton-principal" href="#commande">Finaliser ma commande</a>
+        </div>
+      </section>
+
+      <section class="panneau" id="commande">
+        <h2>Vos informations</h2>
+        <form id="form-commande" novalidate>
+          <label class="champ" for="nom">
+            <span>Nom complet</span>
+            <input type="text" id="nom" name="nom" autocomplete="name" required>
+          </label>
+          <label class="champ" for="telephone">
+            <span>Numéro de téléphone</span>
+            <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" required>
+          </label>
+          <label class="champ" for="zone">
+            <span>Commune ou zone de livraison</span>
+            <input type="text" id="zone" name="zone" list="liste-zones" required>
+            <datalist id="liste-zones"></datalist>
+          </label>
+          <label class="champ" for="adresse">
+            <span>Adresse ou précision de livraison</span>
+            <input type="text" id="adresse" name="adresse" autocomplete="street-address" required>
+          </label>
+          <label class="champ" for="infos">
+            <span>Informations complémentaires (facultatif)</span>
+            <textarea id="infos" name="infos" rows="3"></textarea>
+          </label>
+
+          <p class="erreur-formulaire" id="erreur-formulaire" role="alert" hidden></p>
+          <button type="submit" class="bouton bouton-principal">Préparer ma commande WhatsApp</button>
+          <p>WhatsApp s'ouvrira avec votre message. Appuyez sur Envoyer pour transmettre la commande.</p>
+        </form>
+      </section>
+    </div>
+
+    <noscript><p class="message-etat">Activez JavaScript pour utiliser le panier.</p></noscript>
+  </main>
+
+  <footer class="pied" id="contact">
+    <div class="conteneur pied-grille">
+      <div>
+        <a class="logo" href="index.html">MAKO<span>SHOP</span></a>
+        <p>Votre boutique en ligne ivoirienne. Le shopping autrement.</p>
+      </div>
+      <div>
+        <h3>Liens rapides</h3>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="panier.html">Panier</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact et livraison</h3>
+        <p><a class="js-whatsapp" href="#contact">Écrire sur WhatsApp</a></p>
+        <p id="zones-livraison">Zones de livraison à confirmer</p>
+        <p id="reseaux">Réseaux sociaux à compléter</p>
+      </div>
+    </div>
+    <p class="copyright">© <span id="annee"></span> MAKOSHOP. Site de démonstration.</p>
+  </footer>
+
+  <button class="retour-haut" id="retour-haut" type="button" aria-label="Retour en haut">↑</button>
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/panier.js"></script>
+</body>
+</html>
